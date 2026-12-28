@@ -1,0 +1,55 @@
+/*
+  Three color themes. Each one is a list of roles, so changing a palette never means touching a component.
+  To add a theme, copy a block, rename it, and add it to content/themes.ts.
+
+  page   the default background          tone-a, tone-b   full-width color bands
+  paper  behind CAD drawings             close            the contact band
+  scrim  behind enlarged pictures        sky, sun, floor  the hero scene
+*/
+:root {
+  color-scheme: dark;
+  --page: #1b1931;    --page-ink: #e9bcb9;  --page-strong: #ffffff;  --page-accent: #ed9e59; --page-line: #662249;
+  --a: #44174e;       --a-ink: #e9bcb9;     --a-strong: #ffffff;     --a-accent: #ed9e59;    --a-line: #7a4a78;
+  --b: #662249;       --b-ink: #e9bcb9;     --b-strong: #ffffff;     --b-accent: #ed9e59;    --b-line: #94576f;
+  --paper: #e9bcb9;   --paper-ink: #1b1931; --paper-strong: #1b1931; --paper-accent: #662249; --paper-line: #c39aa1;
+  --close: #ed9e59;   --close-ink: #1b1931;
+  --scrim: #1b1931;
+  --btn: #a34054;     --btn-ink: #ffffff;
+  --muted: 80%;
+  --sky-1: #1b1931;   --sky-2: #44174e;     --sky-3: #662249;        --floor: #1b1931;       --floor-ink: #e9bcb9;
+  --sun: #ed9e59;     --sun-2: #d27056;     --sun-3: #a34054;
+  --arm: #ed9e59;     --arm-dark: #2c2748;  --arm-light: #e9bcb9;    --arm-block: #c4506a;
+}
+
+[data-theme="lavender"] {
+  color-scheme: light;
+  --page: #f0dad5;    --page-ink: #424658;  --page-strong: #2e313e;  --page-accent: #8a4b45; --page-line: #d9a69f;
+  --a: #424658;       --a-ink: #f0dad5;     --a-strong: #ffffff;     --a-accent: #ecc0a4;    --a-line: #6c739c;
+  --b: #545a7e;       --b-ink: #ffffff;     --b-strong: #ffffff;     --b-accent: #ffffff;    --b-line: #a0a5c1;
+  --paper: #babbb1;   --paper-ink: #2e313e; --paper-strong: #2e313e; --paper-accent: #2e313e; --paper-line: #94968e;
+  --close: #d9a69f;   --close-ink: #2e313e;
+  --scrim: #2e313e;
+  --btn: #424658;     --btn-ink: #ffffff;
+  --muted: 100%;
+  --sky-1: #f0dad5;   --sky-2: #e7c3bc;     --sky-3: #d9a69f;        --floor: #424658;       --floor-ink: #f0dad5;
+  --sun: #dea785;     --sun-2: #d9897a;     --sun-3: #c56b62;
+  --arm: #dea785;     --arm-dark: #424658;  --arm-light: #f0dad5;    --arm-block: #c56b62;
+}
+
+[data-theme="amethyst"] {
+  color-scheme: light;
+  --page: #f0f0f0;    --page-ink: #744b93;  --page-strong: #342242;  --page-accent: #625e94; --page-line: #d0adc4;
+  --a: #744b93;       --a-ink: #f0f0f0;     --a-strong: #ffffff;     --a-accent: #fce5cc;    --a-line: #a283b8;
+  --b: #5b568c;       --b-ink: #ffffff;     --b-strong: #ffffff;     --b-accent: #ffffff;    --b-line: #a8a4d0;
+  --paper: #fce5cc;   --paper-ink: #342242; --paper-strong: #342242; --paper-accent: #744b93; --paper-line: #dcbfb4;
+  --close: #c889b5;   --close-ink: #342242;
+  --scrim: #342242;
+  --btn: #744b93;     --btn-ink: #ffffff;
+  --muted: 100%;
+  --sky-1: #f0f0f0;   --sky-2: #e2d0dd;     --sky-3: #d0adc4;        --floor: #744b93;       --floor-ink: #f0f0f0;
+  --sun: #fce5cc;     --sun-2: #e9bfc3;     --sun-3: #c889b5;
+  --arm: #c889b5;     --arm-dark: #342242;  --arm-light: #f0f0f0;    --arm-block: #fce5cc;
+}
+
+/* In these themes the filled button has the same color as the deeper band, so it switches color there. */
+[data-theme="lavender"] .tone-a, [data-theme="amethyst"] .tone-a { --btn: var(--a-accent); --btn-ink: var(--close-ink); accent-color: var(--btn); }

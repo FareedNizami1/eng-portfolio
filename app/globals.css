@@ -1,0 +1,314 @@
+@import "tailwindcss";
+@import "./themes.css";
+
+/* Colors come from app/themes.css. These names follow the band an element sits in. */
+@theme inline {
+  --color-page: var(--bg);
+  --color-ink: var(--ink);
+  --color-strong: var(--strong);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-scrim: var(--scrim);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+}
+
+@theme {
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    --wrap: min(100% - 2.5rem, 78rem);
+    accent-color: var(--btn);
+    scrollbar-color: var(--page-line) var(--page);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--page);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 640;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--btn); color: var(--btn-ink); }
+  :focus-visible { outline: 3px solid var(--strong); outline-offset: 3px; border-radius: 6px; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .tone-page  { --bg: var(--page);  --ink: var(--page-ink);  --strong: var(--page-strong);  --accent: var(--page-accent);  --line: var(--page-line); }
+  .tone-a     { --bg: var(--a);     --ink: var(--a-ink);     --strong: var(--a-strong);     --accent: var(--a-accent);     --line: var(--a-line); }
+  .tone-b     { --bg: var(--b);     --ink: var(--b-ink);     --strong: var(--b-strong);     --accent: var(--b-accent);     --line: var(--b-line); }
+  .tone-paper { --bg: var(--paper); --ink: var(--paper-ink); --strong: var(--paper-strong); --accent: var(--paper-accent); --line: var(--paper-line); }
+  .tone-close { --bg: var(--close); --ink: var(--close-ink); --strong: var(--close-ink);    --accent: var(--close-ink);    --line: var(--close-ink); }
+  .tone-floor { --bg: var(--floor); --ink: var(--floor-ink); --strong: #fff;                --accent: var(--floor-ink);    --line: var(--floor-ink); color: var(--ink); }
+  .tone-scrim { --bg: var(--scrim); --ink: #fff;             --strong: #fff;                --accent: #fff;                --line: #fff; color: var(--ink); }
+  .tone-page, .tone-a, .tone-b, .tone-paper, .tone-close { background: var(--bg); color: var(--ink); }
+
+  .wrap { width: var(--wrap); margin-inline: auto; }
+  .band { padding-block: clamp(5rem, 10vw, 8.5rem); }
+  .h-section { font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 1.04; letter-spacing: -0.025em; }
+  .h-item { font-size: clamp(1.6rem, 2.7vw, 2.25rem); line-height: 1.12; letter-spacing: -0.018em; }
+  .quiet { color: color-mix(in oklab, currentColor var(--muted), transparent); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.7rem 1.4rem; border-radius: 999px;
+    font-weight: 600; font-size: 1rem; line-height: 1.2; white-space: nowrap;
+    transition: transform 160ms var(--ease-out-soft), background-color 160ms ease, border-color 160ms ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-fill { background: var(--btn); color: var(--btn-ink); }
+  .btn-line { border: 1.5px solid color-mix(in oklab, currentColor 60%, transparent); }
+  .btn-dark { background: var(--ink); color: var(--bg); }
+  .link {
+    color: var(--accent); font-weight: 600; text-underline-offset: 0.25em; text-decoration: underline;
+    text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    transition: text-decoration-color 160ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-fill:hover { background: color-mix(in oklab, var(--btn) 88%, black); }
+    .btn-dark:hover { background: color-mix(in oklab, var(--ink) 86%, var(--bg)); }
+    .btn-line:hover { border-color: currentColor; }
+    .link:hover { text-decoration-color: currentColor; }
+    .zoom:hover img { transform: scale(1.025); }
+  }
+  .zoom img { transition: transform 600ms var(--ease-out-soft); }
+
+  /* Pictures: blurred preview and a slow sheen until the file arrives */
+  .pic { position: relative; overflow: hidden; background: var(--line); }
+  .pic[data-fit="contain"] { background: var(--paper); }
+  .pic[data-fit="contain"] img { object-fit: contain; mix-blend-mode: multiply; }
+  .pic:not(.settle) { content-visibility: auto; } /* Pictures far below the screen wait until they are near it */
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .skeleton { position: relative; overflow: hidden; background: color-mix(in oklab, var(--line) 30%, var(--bg)); }
+  .skeleton::after, .pic:not([data-loaded])::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.14) 50%, transparent 70%);
+    transform: translateX(-100%); animation: sheen 1.6s ease-in-out infinite;
+  }
+
+  /* Hero: a warm glow behind the robot. The words stay on the calm side of the page. */
+  .hero {
+    --tall: calc(clamp(40rem, 100svh, 70rem) - 5.5rem); --size: min(47vw, 52rem); --robot-x: 74%; --robot-y: 1rem;
+    min-height: max(100svh, 40rem); max-height: 70rem;
+    background: radial-gradient(calc(var(--size) * 0.86) calc(var(--size) * 0.8) at var(--robot-x) calc(100% - var(--robot-y) - var(--tall) * 0.55), var(--sun) 0%, var(--sun-2) 26%, var(--sun-3) 48%, transparent 92%), linear-gradient(to right, var(--sky-1) 30%, var(--sky-2));
+  }
+  .robot { position: absolute; left: var(--robot-x); bottom: var(--robot-y); width: var(--size); height: var(--tall); translate: -50% 0; }
+  .robot-live { position: absolute; inset: 0; }
+  .robot-still { position: absolute; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; user-select: none; }
+  .robot-still[data-gone] { visibility: hidden; }
+  .robot-live { opacity: 0; }
+  .robot-live[data-ready] { opacity: 1; }
+  .robot-panel { position: absolute; bottom: 1.75rem; left: calc(50% - var(--wrap) / 2); }
+  @media (max-width: 959px) {
+    /* Words, then the whole robot, then its buttons: nothing overlaps. */
+    .hero { --panel: 7.5rem; --size: min(100vw, 42rem); --tall: clamp(24rem, 128vw, 40rem); --robot-x: 50%; --robot-y: var(--panel); min-height: 0; max-height: none; padding-bottom: calc(var(--tall) + var(--panel) + 1rem); }
+  }
+}
+
+/* Charts: bars grow, rings fill and points land when the chart arrives on screen */
+.chart-bar { height: 0.875rem; min-width: 3px; border-radius: 0 4px 4px 0; background: color-mix(in oklab, var(--ink) 55%, var(--bg)); transform-origin: left; }
+.chart-bar-main { background: var(--accent); }
+.ring { stroke-dashoffset: var(--rest); }
+.chart[data-state="waiting"] .chart-bar { transform: scaleX(0); }
+.chart[data-state="waiting"] .ring { stroke-dashoffset: 264; }
+.chart[data-state="waiting"] .dot { opacity: 0; transform: translateY(-14px); }
+.chart[data-state="drawn"] .chart-bar { transition: transform 800ms var(--ease-out-soft); }
+.chart[data-state="drawn"] .ring { transition: stroke-dashoffset 1100ms var(--ease-out-soft); }
+.chart[data-state="drawn"] .dot { transition: opacity 250ms ease, transform 450ms var(--ease-out-soft); }
+
+/* Behind the interactive demos: the theme's floor color under a low, warm light */
+.demo-sky { background: radial-gradient(60% 70% at 50% 62%, color-mix(in srgb, var(--sun-3) 55%, var(--floor)), var(--floor) 100%); color: #fff; }
+
+@keyframes sheen { to { transform: translateX(100%); } }
+
+/* One entrance, once per visit: the headline leads and the rest follows it. */
+.rise { animation: rise 700ms var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0.01; transform: translateY(var(--y, 14px)); } }
+
+.drop { animation: drop 240ms var(--ease-out-soft); }
+@keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
+
+/* Project covers settle into place as they scroll in, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .settle { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes settle { from { clip-path: inset(9% 7% 0 7% round 36px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+
+/* Page changes: the project cover travels to its new place while the rest crossfades. */
+::view-transition-group(.morph) { animation-duration: 460ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root) { animation-duration: 160ms; }
+::view-transition-new(root) { animation-duration: 280ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bar { background: var(--page) !important; backdrop-filter: none !important; }
+}
+
+/* The charging circuit: thin lines for the wires, moving dashes for the current */
+.converter { container-type: inline-size; overflow: hidden; }
+.converter-drawing { display: block; width: 100%; max-height: min(74svh, 44rem); }
+.converter > .converter-drawing { height: 100%; max-height: none; padding: 3%; }
+.converter-drawing :is(path, line, circle, ellipse) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cv-wire { stroke: color-mix(in oklab, var(--ink) 48%, var(--bg)); stroke-width: 5; }
+.cv-part, .cv-channel { stroke: var(--strong); stroke-width: 6; }
+.converter-drawing .cv-fill { fill: var(--strong); }
+.converter-drawing .cv-node { fill: var(--strong); }
+.cv-box, .converter-drawing circle.cv-box { fill: color-mix(in oklab, var(--bg) 82%, black); stroke: var(--ink); stroke-width: 3; }
+.cv-cap { fill: var(--ink); }
+.cv-cell { fill: color-mix(in oklab, var(--accent) 78%, var(--bg)); }
+.converter-drawing .cv-mosfet { fill: color-mix(in oklab, var(--bg) 82%, black); stroke: var(--ink); stroke-width: 3; }
+.cv-channel { opacity: 0; transition: opacity 120ms; }
+.converter-drawing .cv-car { fill: color-mix(in oklab, var(--bg) 72%, var(--ink)); }
+.converter-drawing .cv-window { fill: color-mix(in oklab, var(--bg) 78%, black); }
+.converter-drawing .cv-tyre { fill: #16151c; }
+.converter-drawing .cv-hub { fill: color-mix(in oklab, var(--ink) 80%, var(--bg)); }
+.cv-field { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 4 10; opacity: calc(var(--field, 0.5) * 0.9); }
+.cv-signal { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 9; }
+.cv-letter { fill: var(--strong); font: 600 28px var(--font-sans); text-anchor: middle; }
+.cv-name { fill: var(--strong); font: 500 25px var(--font-sans); }
+.cv-big { font-size: 30px; font-weight: 600; }
+.cv-charge { fill: var(--accent); }
+.cv-on, .cv-off { stroke: var(--accent); stroke-width: 7; stroke-dasharray: 3 21; opacity: 0; transition: opacity 120ms; }
+.cv-trace { stroke: var(--ink); stroke-width: 4; }
+.cv-current { stroke: var(--accent); }
+.cv-head { stroke: var(--strong); stroke-width: 3; }
+.converter[data-phase="on"] :is(.cv-on, .cv-channel), .converter[data-phase="off"] .cv-off { opacity: 1; }
+.converter[data-phase="on"] .cv-gate { stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .converter[data-seen="true"] :is(.cv-on, .cv-off) path { animation: cv-flow 0.7s linear infinite; }
+  .converter[data-seen="true"] .cv-charge { animation: cv-charge 3.6s ease-in-out infinite; }
+}
+@keyframes cv-flow { to { stroke-dashoffset: -24; } }
+@keyframes cv-charge { 0%, 60%, 100% { opacity: 1; } 30% { opacity: 0.45; } }
+@container (max-width: 480px) {
+  .cv-names { display: none; }
+  .cv-name { font-size: 34px; }
+  .cv-big { font-size: 40px; }
+}
+
+/* The schematics: plain SVG in the style of a drawing sheet */
+.schematic { display: block; width: 100%; min-width: 68rem; font-family: var(--font-sans); }
+.schematic :is(path, rect, circle) { fill: none; stroke: var(--strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.schematic text { fill: var(--strong); font-size: 14px; }
+.schematic .sch-ref { font-weight: 700; font-size: 16px; }
+.schematic .sch-pin { font-size: 13px; }
+.schematic .sch-letter { font-weight: 700; font-size: 22px; text-anchor: middle; }
+.schematic .sch-sheet { stroke-width: 1.5; stroke: var(--line); }
+.schematic .sch-frame { stroke-width: 1.5; stroke-dasharray: 10 5 2 5; }
+.schematic .sch-supply, .schematic .sch-supply path { stroke: var(--accent); }
+.schematic .sch-supply text { fill: var(--accent); font-weight: 700; stroke: none; }
+.schematic [data-assumed] > :is(path, rect, circle), .schematic [data-assumed] > g > path:not(.sch-supply) { stroke-dasharray: 6 5; }
+.schematic .sch-dot { fill: var(--bg); }
+.schematic .sch-link { stroke-width: 1.5; stroke-dasharray: 3 5; }
+.schematic .sch-wire .sch-hit { stroke: transparent; stroke-width: 16; stroke-dasharray: none; }
+@media (hover: hover) { .schematic .sch-wire:hover path:not(.sch-hit) { stroke: var(--accent); stroke-width: 4; } }
+
+/* The arm's line drawings, see components/ArmDrawings.tsx */
+.drawing-sheet { background: var(--bg); overflow: hidden; }
+.drawing { display: block; width: 100%; height: 100%; font-family: var(--font-sans); }
+.drawing :is(path, circle) { fill: none; stroke: var(--strong); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.drawing text { fill: var(--strong); paint-order: stroke; stroke: var(--bg); stroke-width: 7; stroke-linejoin: round; }
+.drawing .draw-label { font-size: 29px; font-weight: 600; }
+.drawing .draw-symbol { font: italic 700 38px Cambria, Georgia, "Times New Roman", serif; }
+.drawing .draw-small { font-size: 25px; }
+.drawing { --part: color-mix(in oklab, var(--strong) 7%, var(--bg)); --edge: color-mix(in oklab, var(--strong) 50%, var(--bg)); }
+.drawing .draw-dark { --part: color-mix(in oklab, var(--strong) 22%, var(--bg)); }
+.drawing .draw-part, .drawing .draw-pin { fill: var(--part); stroke: var(--edge); stroke-width: 2; }
+.drawing .draw-side { fill: color-mix(in oklab, var(--strong) 10%, var(--part)); }
+.drawing .draw-top { fill: color-mix(in oklab, var(--bg) 50%, var(--part)); }
+.drawing .draw-pin { fill: var(--bg); }
+.drawing ellipse { stroke-linejoin: round; }
+.drawing .draw-black { fill: color-mix(in oklab, var(--strong) 42%, var(--bg)); }
+.drawing .draw-bore { fill: color-mix(in oklab, var(--strong) 55%, var(--bg)); }
+.drawing .draw-edge { stroke: var(--edge); stroke-width: 1.5; }
+.drawing .draw-tube path { stroke: var(--edge); stroke-width: var(--w); }
+.drawing .draw-tube path + path { stroke: var(--part); }
+.drawing .draw-plate path { fill: var(--edge); stroke: var(--edge); stroke-width: var(--w); }
+.drawing .draw-plate path + path { fill: var(--part); stroke: var(--part); }
+.drawing .draw-link { stroke: var(--accent); stroke-width: 6; }
+.drawing .draw-joint { fill: var(--bg); stroke: var(--accent); stroke-width: 5; }
+.drawing .draw-solid { fill: var(--strong); stroke: none; }
+.drawing .draw-dash { stroke-dasharray: 9 8; stroke-width: 2; }
+.drawing .draw-thin { stroke-width: 1.5; }
+.drawing .draw-arrow { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.drawing .draw-open { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
+.drawing .draw-turn path:first-child { stroke-width: 5; }
+.drawing .draw-travel path:first-child { stroke-width: 6; }
+
+/* The name in the header: first and last name stand out, the middle names are quieter */
+.nameplate { display: flex; align-items: center; gap: 0.3em; min-height: 2.75rem; white-space: nowrap; font: 500 0.9375rem/1.2 var(--font-sans); color: var(--ink); }
+.nameplate > span { display: flex; align-items: baseline; gap: 0.3em; }
+.nameplate .name-big { font: 600 1.375rem/1.2 var(--font-display); color: var(--strong); }
+@media (max-width: 639px) {
+  .nameplate { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; font-size: 0.875rem; }
+  .nameplate .name-big { font-size: 1.125rem; }
+}
+
+/* The live equations, see components/PandaMath.tsx */
+.eq { margin-top: 1.25rem; overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; color: var(--strong); font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.4rem); }
+.eq math { font-family: var(--font-math), "Cambria Math", "STIX Two Math", math, serif; width: fit-content; margin: 0; }
+.pm-sign math { font-family: var(--font-math), "Cambria Math", "STIX Two Math", math, serif; font-size: 1.1em; }
+.eq mtd { padding: 0.28em 0.4em; }
+.eq munder > munder > mo { font-size: 1.35em; }
+.eq-self { color: var(--accent); }
+.eq-says { font-family: var(--font-sans), sans-serif; font-size: 0.8em; padding-top: 0.15em; }
+.pm-stage { position: sticky; top: 4rem; z-index: 5; align-self: start; background: var(--bg); padding-block: 0.75rem; }
+.pm-step { padding-block: 2rem; }
+.pm-step > p { max-width: 58ch; margin-top: 0.85rem; line-height: 1.6; }
+.pm-step dl { margin-top: 1rem; }
+/* The Jacobian as a matrix: a name, square brackets and what the rows mean */
+.pm-jacobian { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.6rem; margin-top: 1.5rem; color: var(--strong); font-size: clamp(0.75rem, 0.6rem + 0.6vw, 0.9375rem); font-variant-numeric: tabular-nums; }
+.pm-name { grid-column: 1 / -1; font-size: 1.35rem; margin-bottom: 0.35rem; }
+.pm-joints { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding: 0 9px 0.3rem; text-align: center; color: var(--ink); }
+.pm-matrix { position: relative; grid-column: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding: 6px 9px; }
+.pm-matrix::before, .pm-matrix::after { content: ""; position: absolute; inset-block: 0; width: 10px; border: solid var(--strong); border-width: 2.5px 0 2.5px 2.5px; left: 0; }
+.pm-matrix::after { left: auto; right: 0; border-width: 2.5px 2.5px 2.5px 0; }
+.pm-rows { display: grid; grid-template-rows: 1fr 1fr; align-items: center; writing-mode: horizontal-tb; }
+.pm-rows span { writing-mode: vertical-rl; justify-self: center; text-align: center; }
+@media (min-width: 640px) {
+  .pm-jacobian { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .pm-name { grid-column: 1; grid-row: 2; align-self: center; margin: 0; }
+  .pm-joints { grid-column: 2; grid-row: 1; }
+  .pm-matrix { grid-column: 2; grid-row: 2; }
+  .pm-rows { grid-column: 3; grid-row: 2; }
+  .pm-rows span { writing-mode: horizontal-tb; justify-self: start; }
+}
+.pm-matrix span { padding: 0.45em 0; text-align: center; border-radius: 5px; background: color-mix(in oklab, var(--accent) var(--fill), var(--bg)); }
+.pm-matrix span:nth-child(n + 22):nth-child(-n + 28) { margin-top: 6px; }
+.pm :is(path, circle) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pm .pm-floor { fill: color-mix(in oklab, var(--strong) 5%, transparent); stroke: var(--line); stroke-width: 1.5; }
+.pm .pm-solid path { fill: color-mix(in oklab, var(--ink) 22%, var(--bg)); fill-opacity: 0.8; stroke: color-mix(in oklab, var(--ink) 65%, var(--bg)); stroke-width: 1.5; }
+.pm .pm-trail { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 1 8; }
+.pm .pm-target { stroke: var(--accent); stroke-width: 4; }
+.pm .pm-arm { stroke: var(--strong); stroke-width: 20; }
+.pm .pm-edge { stroke: var(--bg); stroke-width: 26; }
+.pm .pm-joint { fill: var(--bg); stroke: none; }
+.pm .pm-tool { fill: var(--bg); stroke: var(--strong); stroke-width: 3; }
+.pm .pm-reach { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 9 7; }
+.pm :is(.pm-self, .pm-normal) path { stroke: var(--accent); stroke-width: 5; }
+.pm :is(.pm-self, .pm-normal) .pm-tip { fill: var(--accent); stroke-width: 1; }
+.pm .pm-gap { stroke: var(--accent); stroke-width: 4; }
+.pm .pm-end { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+.pm .pm-text { fill: var(--strong); font: 700 21px var(--font-sans); paint-order: stroke; stroke: var(--bg); stroke-width: 6; stroke-linejoin: round; }
+.pm .pm-lead { stroke: var(--ink); stroke-width: 1.5; }
