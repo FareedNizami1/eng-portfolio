@@ -17,8 +17,10 @@ export const site = {
 
 export const about = {
   paragraphs: [
-    "I grew up in Karachi and studied mechatronics there, because it brings mechanical systems, electronics and software together. As a student I built a cocktail machine, a robot that shoots table tennis balls and a robotic arm that sorts parts with a camera. After graduating I worked at Atlas Honda and Changan Pakistan, where I designed equipment for their production lines.",
-    "My family and I moved to the United States in 2025. I'm now doing my master's at Stevens, and robotics and control is my main focus. One of my projects there gets a seven-joint robot arm to its target without hitting anything on the way. What I enjoy most is building a machine, finding out what doesn't work, and fixing it until it does.",
+    "I grew up in Karachi, Pakistan, and moved to New York in 2025. Starting over in a new country taught me to be patient and not to be afraid of starting from scratch. That's also what draws me to engineering.",
+    "I've always been fascinated that something in a person's imagination can become a real, physical thing. When a machine finally moves, I know every movement began with a thought, a calculation, and probably a few failed attempts.",
+    "I ask a lot of questions, occasionally overthink the simplest things, and genuinely enjoy figuring out how things work. Away from engineering, you'll probably find me playing soccer or cricket, going for a long drive, or taking a supposedly friendly video game a little too seriously.",
+    "One day I'd like to build something that makes someone's life a little easier, even if they never know my name.",
   ],
   skills: [
     { group: "CAD", items: "SOLIDWORKS, Creo, Autodesk Inventor" },
