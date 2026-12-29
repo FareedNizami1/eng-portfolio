@@ -116,7 +116,7 @@
   .robot-panel { position: absolute; bottom: 1.75rem; left: calc(50% - var(--wrap) / 2); }
   @media (max-width: 959px) {
     /* Words, then the whole robot, then its buttons: nothing overlaps. */
-    .hero { --panel: 7.5rem; --size: min(100vw, 42rem); --tall: clamp(24rem, 128vw, 40rem); --robot-x: 50%; --robot-y: var(--panel); min-height: 0; max-height: none; padding-bottom: calc(var(--tall) + var(--panel) + 1rem); }
+    .hero { --panel: 5.5rem; --size: min(100vw, 42rem); --tall: clamp(24rem, 128vw, 40rem); --robot-x: 50%; --robot-y: var(--panel); min-height: 0; max-height: none; padding-bottom: calc(var(--tall) + var(--panel) + 1rem); }
   }
 }
 

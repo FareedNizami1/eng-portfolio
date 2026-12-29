@@ -122,7 +122,7 @@ export default async function ProjectPage({ params }: Props) {
       {model && (
         <section className="wrap mt-20">
           <h2 className="h-item mb-6">{model.title} in 3D</h2>
-          <ModelViewer src={model.src} title={model.title} bytes={model.bytes} />
+          <ModelViewer src={model.src} title={model.title} />
         </section>
       )}
 

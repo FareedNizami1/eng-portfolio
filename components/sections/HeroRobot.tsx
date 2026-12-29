@@ -53,8 +53,8 @@ export function HeroRobot() {
             <button key={action} type="button" className="btn btn-line bg-page" disabled={state === "failed"} onClick={() => play(action)}>{label}</button>
           ))}
         </div>
-        <p role="status" className="mt-3 max-w-[34ch] text-[0.9375rem]">
-          {state === "failed" ? "The robot can't move here, because this browser has no 3D graphics." : state === "loading" ? "Waking the robot" : "Press a button, or drag the robot to turn it."}
+        <p role="status" className={state === "failed" ? "mt-3 max-w-[34ch] text-[0.9375rem]" : "sr-only"}>
+          {state === "failed" ? "The robot can't move here, because this browser has no 3D graphics." : state === "loading" ? "Loading the robot" : ""}
         </p>
       </div>
     </>

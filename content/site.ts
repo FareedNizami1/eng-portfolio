@@ -12,13 +12,13 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/syed-fareed-alam-nizami/",
   github: "https://github.com/FareedNizami1",
   resume: "/resume.pdf",
-  workStatus: "U.S. permanent resident. No visa sponsorship needed.",
+  workStatus: "I'm a U.S. permanent resident, so I don't need visa sponsorship.",
 };
 
 export const about = {
   paragraphs: [
-    "I grew up in Karachi, where you learn early to solve problems without waiting for perfect conditions. That is a big part of why I chose mechatronics: it sits where mechanical systems, electronics and software meet.",
-    "In 2025 my family and I moved to the United States. What I enjoy most is the full process: a rough concept, then CAD, a prototype, a test, finding what doesn't work, and trying again. If something is wrong, the machine tells you immediately.",
+    "I grew up in Karachi and studied mechatronics there, because it brings mechanical systems, electronics and software together. As a student I built a cocktail machine, a robot that shoots table tennis balls and a robotic arm that sorts parts with a camera. After graduating I worked at Atlas Honda and Changan Pakistan, where I designed equipment for their production lines.",
+    "My family and I moved to the United States in 2025. I'm now doing my master's at Stevens, and robotics and control is my main focus. One of my projects there gets a seven-joint robot arm to its target without hitting anything on the way. What I enjoy most is building a machine, finding out what doesn't work, and fixing it until it does.",
   ],
   skills: [
     { group: "CAD", items: "SOLIDWORKS, Creo, Autodesk Inventor" },

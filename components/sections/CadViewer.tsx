@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { ImageEntry } from "@/lib/content";
 import { Pic } from "../Pic";
-import { megabytes, PlayIcon } from "../VideoPlayer";
+import { PlayIcon } from "../VideoPlayer";
 
 type Assembly = {
   slug: string;
@@ -88,7 +88,7 @@ export function CadViewer({ assemblies }: { assemblies: Assembly[] }) {
             <div className="flex flex-wrap gap-3">
               {assembly.video && !playing && (
                 <button type="button" className="btn btn-dark" onClick={() => setPlaying(true)}>
-                  <PlayIcon /> Run it ({megabytes(assembly.video.bytes)})
+                  <PlayIcon /> Run it
                 </button>
               )}
               <Link href={`/projects/${assembly.slug}`} className="btn btn-line">Open project</Link>

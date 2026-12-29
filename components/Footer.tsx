@@ -12,7 +12,7 @@ export function Footer({ hidden }: { hidden: string[] }) {
         <div className="wrap band">
           <h2 id="contact-title" className="h-section max-w-[16ch]">Have something that needs building?</h2>
           <p className="mt-5 max-w-[52ch] text-xl leading-relaxed">
-            I&apos;m interested in product design, mechanical systems and manufacturing roles. {site.workStatus}
+            My main focus is robotics and control, and that&apos;s the kind of role I&apos;m looking for. I&apos;m also open to product design, mechanical systems and manufacturing. {site.workStatus}
           </p>
           <p className="mt-10">
             <a href={`mailto:${site.email}`} className="font-display text-[clamp(1.35rem,4.4vw,3rem)] leading-tight tracking-tight underline decoration-ink/40 decoration-2 underline-offset-8 transition-colors hover:decoration-ink">
